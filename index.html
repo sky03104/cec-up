@@ -612,6 +612,8 @@ input[type=text]:focus{border-color:rgba(212,168,0,.5);box-shadow:0 0 0 3px rgba
 </div>
 
 <script>
+// 施工單 / 動火申請 Apps Script Web App 預設網址（未自行設定時帶入）
+const CON_WEBAPP_URL="https://script.google.com/macros/s/AKfycbz7orMAA608y2GiDlirI0FlJW4lccqZvnzN4si7XFIxh7_euyx1zTA0uSmb5Rd4jnCkwg/exec";
 const SCH_WEBAPP_URL="https://script.google.com/macros/s/AKfycbzs56InZLeaHiRJhy1alNfQwDyH0mXEV9t_WJxzfjTjIhf68DHgMiWVQvVG6vKrRZ2x1w/exec";
 const SCH_SHEET_URL="https://docs.google.com/spreadsheets/d/1hIbgESfLitqC3W9DuSFGMWEuFZKJFKzK8srorQMuia8/edit?gid=1144284018#gid=1144284018";
 const SCH_SHEET_NAME="晚班班表";
@@ -626,7 +628,7 @@ let conRows=[],fireRows=[],conUrlShowing=false,conWb=null;
 
 window.addEventListener('load',()=>{
   try{
-    const s=localStorage.getItem('apps_script_url');
+    const s=localStorage.getItem('apps_script_url')||CON_WEBAPP_URL;
     if(s){document.getElementById('con-webapp-url').value=s;conSetMask(s);document.getElementById('con-saved-indicator').style.display='flex';}
     const s2=localStorage.getItem('sch_webapp_url')||SCH_WEBAPP_URL;
     document.getElementById('sch-webapp-url').value=s2;schSetMask(s2);document.getElementById('sch-saved-indicator').style.display='flex';
